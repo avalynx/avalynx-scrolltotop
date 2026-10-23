@@ -3,47 +3,88 @@
  *
  * AvalynxScrollToTop is a simple, lightweight, and customizable scroll-to-top button.
  *
- * @version 0.0.1
+ * @version 1.0.0
  * @license MIT
  * @author https://github.com/avalynx
  * @website https://github.com/avalynx/
- * @repository https://github.com/avalynx/avalynx-scroll-to-top.git
- * @bugs https://github.com/avalynx/avalynx-scroll-to-top/issues
+ * @repository https://github.com/avalynx/avalynx-scrolltotop.git
+ * @bugs https://github.com/avalynx/avalynx-scrolltotop/issues
  *
- * @param {string} selector - The CSS selector for the scroll-to-top button (default: '#btnbacktotop').
- * @param {object} options - An object containing the following keys:
- * @param {number} options.scrollTrigger - The scroll position (in pixels) that triggers the button visibility (default: 50).
- * @param {boolean} options.smoothScroll - Whether the scrolling back to top should be smooth (default: true).
- * @param {number} options.zIndex - The z-index of the scroll-to-top button (default: 1200).
- * @param {string} options.position - The position of the button (default: 'bottom-right').
- * @param {number} options.bottomOffset - The distance from the bottom of the page (default: 45px).
- * @param {number} options.rightOffset - The distance from the right side of the page (default: 20px).
- * @param {string} options.className
- * @param {string} options.color - The color of the icon (default: '#fff').
  */
 
 class AvalynxScrollToTop {
-    constructor(containerSelector = '#avalynx-app-container', buttonSelector = '#avalynx-scroll-to-top', options = {}) {
-        this.container = document.querySelector(containerSelector);
-        this.button = document.querySelector(buttonSelector);
-
-        if (!this.container || !this.button) {
+    /**
+     * Constructor for AvalynxScrollToTop.
+     *
+     * @param {string} selector - The CSS selector for the container element (default: 'body').
+     * @param {object} options - An object containing the following keys:
+     * @param {number} options.scrollTrigger - The scroll position (in pixels) that triggers the button visibility (default: 100).
+     * @param {boolean} options.smoothScroll - Whether the scrolling back to top should be smooth (default: true).
+     * @param {string} options.position - The position of the button ('bottom-right', 'bottom-left', 'top-right', 'top-left') (default: 'bottom-right').
+     * @param {string} options.className - Additional CSS classes for the button (default: 'btn btn-primary').
+     * @param {string} options.icon - The icon to display in the button (HTML string) (default: svg arrow-up).
+     * @param {string} options.ariaLabel - The aria-label for the button (default: 'Scroll to top').
+     * @param {string} options.zIndex - The z-index of the scroll-to-top button (default: '1000').
+     */
+    constructor(selector = 'body', options = {}) {
+        this.container = document.querySelector(selector);
+        if (!this.container) {
             return;
         }
 
-        this.options = {
-            scrollTrigger: options.scrollTrigger || 10,
-            smoothScroll: options.smoothScroll !== undefined ? options.smoothScroll : true,
-            ...options
+        const defaults = {
+            scrollTrigger: 100,
+            smoothScroll: true,
+            position: 'bottom-right',
+            className: 'btn btn-primary',
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 12a.5.5 0 0 0 .5-.5V5.707l2.146 2.147a.5.5 0 0 0 .708-.708l-3-3a.5.5 0 0 0-.708 0l-3 3a.5.5 0 1 0 .708.708L7.5 5.707V11.5a.5.5 0 0 0 .5.5z"/></svg>',
+            ariaLabel: 'Scroll to top',
+            zIndex: '1000'
         };
+
+        this.options = {...defaults, ...options};
+        this.button = null;
+
+        this.init();
+    }
+
+    init() {
+        this.button = document.createElement('button');
+        this.button.className = `avalynx-scrolltotop ${this.options.className}`;
+        this.button.innerHTML = this.options.icon;
+        this.button.setAttribute('aria-label', this.options.ariaLabel);
+        this.button.style.display = 'none';
+        this.button.style.position = (this.container === document.body) ? 'fixed' : 'absolute';
+        this.button.style.zIndex = this.options.zIndex;
+
+        const positionStyles = {
+            'bottom-right': { bottom: '20px', right: '20px' },
+            'bottom-left': { bottom: '20px', left: '20px' },
+            'top-right': { top: '20px', right: '20px' },
+            'top-left': { top: '20px', left: '20px' }
+        };
+
+        const styles = positionStyles[this.options.position] || positionStyles['bottom-right'];
+        Object.assign(this.button.style, styles);
+
+        if (this.container === document.body) {
+            document.body.appendChild(this.button);
+        } else {
+            if (getComputedStyle(this.container).position === 'static') {
+                this.container.style.position = 'relative';
+            }
+            this.container.appendChild(this.button);
+        }
 
         this.setupScrollListener();
         this.setupButtonClick();
     }
 
     setupScrollListener() {
-        this.container.addEventListener('scroll', () => {
-            if (this.container.scrollTop > this.options.scrollTrigger) {
+        const scrollTarget = (this.container === document.body) ? window : this.container;
+        scrollTarget.addEventListener('scroll', () => {
+            const scrollTop = (this.container === document.body) ? (window.pageYOffset || document.documentElement.scrollTop) : this.container.scrollTop;
+            if (scrollTop > this.options.scrollTrigger) {
                 this.button.style.display = 'block';
             } else {
                 this.button.style.display = 'none';
@@ -54,10 +95,16 @@ class AvalynxScrollToTop {
     setupButtonClick() {
         this.button.addEventListener('click', (e) => {
             e.preventDefault();
-            this.container.scrollTo({
+            const scrollTarget = (this.container === document.body) ? window : this.container;
+            scrollTarget.scrollTo({
                 top: 0,
                 behavior: this.options.smoothScroll ? 'smooth' : 'auto'
             });
         });
     }
+}
+
+/* istanbul ignore next */
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = AvalynxScrollToTop;
 }

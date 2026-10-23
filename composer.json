@@ -14,8 +14,8 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "Juergen Schwind and the Avalynx authors",
-            "homepage": "https://github.com/avalynx/avalynx-lightbox/graphs/contributors"
+            "name": "Juergen Schwind an the AvalynxScrollToTop Authors",
+            "homepage": "https://github.com/avalynx/avalynx-scrolltotop/graphs/contributors"
         }
     ],
     "require": {

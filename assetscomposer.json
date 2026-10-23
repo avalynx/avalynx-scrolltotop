@@ -1,10 +1,12 @@
 {
   "name": "avalynx/avalynx-scrolltotop",
   "files": [
+    "dist/css/avalynx-scrolltotop.css",
     "dist/js/avalynx-scrolltotop.esm.js",
     "dist/js/avalynx-scrolltotop.js"
   ],
   "files-dev": [
+    "src/css/avalynx-scrolltotop.css",
     "src/js/avalynx-scrolltotop.js"
   ]
 }

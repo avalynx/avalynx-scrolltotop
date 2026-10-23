@@ -6,7 +6,9 @@
   "license": "MIT",
   "main": "dist/js/avalynx-scrolltotop.js",
   "module": "dist/js/avalynx-scrolltotop.esm.js",
+  "style": "dist/css/avalynx-scrolltotop.css",
   "files": [
+    "dist/css/avalynx-scrolltotop.css",
     "dist/js/avalynx-scrolltotop.js",
     "dist/js/avalynx-scrolltotop.esm.js"
   ],
@@ -36,7 +38,7 @@
   },
   "scripts": {
     "test": "jest",
-    "build": "shx rm -rf dist; shx mkdir -p dist/js/; shx cp src/js/avalynx-scrolltotop.js dist/js/avalynx-scrolltotop.js; shx cp src/js/avalynx-scrolltotop.js dist/js/avalynx-scrolltotop.esm.js; node build.js dist/js/avalynx-scrolltotop.esm.js"
+    "build": "shx rm -rf dist; shx mkdir -p dist/js/; shx cp src/js/avalynx-scrolltotop.js dist/js/avalynx-scrolltotop.js; shx cp src/js/avalynx-scrolltotop.js dist/js/avalynx-scrolltotop.esm.js; node build.js dist/js/avalynx-scrolltotop.esm.js; shx mkdir -p dist/css/; shx cp src/css/avalynx-scrolltotop.css dist/css/avalynx-scrolltotop.css"
   },
   "dependencies": {
     "bootstrap": ">=5.3"

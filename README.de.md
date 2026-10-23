@@ -20,8 +20,12 @@ AvalynxScrollToTop ist eine einfache, leichtgewichtige und anpassbare Scroll-to-
 
 Hier ist eine Übersicht über verschiedene Anwendungsfälle für AvalynxScrollToTop:
 
-* [Grundlegende Verwendung](https://avalynx-scrolltotop.jbs-newmedia.de/examples/index.html)
-* [Innerhalb eines Containers](https://avalynx-scrolltotop.jbs-newmedia.de/examples/show-scrolltotop.html)
+* [Übersicht](https://avalynx-scrolltotop.jbs-newmedia.de/examples/index.html)
+* [Einfacher ScrollToTop](https://avalynx-scrolltotop.jbs-newmedia.de/examples/simple-scrolltotop.html)
+* [ScrollToTop mit Optionen](https://avalynx-scrolltotop.jbs-newmedia.de/examples/scrolltotop-with-options.html)
+* [ScrollToTop im Container](https://avalynx-scrolltotop.jbs-newmedia.de/examples/scrolltotop-in-container.html)
+* [ScrollToTop in jeder Position](https://avalynx-scrolltotop.jbs-newmedia.de/examples/scrolltotop-every-position.html)
+* [ScrollToTop Theme](https://avalynx-scrolltotop.jbs-newmedia.de/examples/scrolltotop-theme.html)
 
 ## Installation
 
@@ -38,6 +42,8 @@ Zuerst Bootstrap einbinden:
 Dann AvalynxScrollToTop einbinden:
 
 ```html
+<!-- AvalynxScrollToTop -->
+<link href="pfad/zu/avalynx-scrolltotop.css" rel="stylesheet">
 <script src="pfad/zu/avalynx-scrolltotop.js"></script>
 ```
 
@@ -46,6 +52,7 @@ Ersetzen Sie `pfad/zu/` durch den tatsächlichen Pfad zur Datei in Ihrem Projekt
 ## Installation über jsDelivr
 
 ```html
+<link href="https://cdn.jsdelivr.net/npm/avalynx-scrolltotop@1.0.0/dist/css/avalynx-scrolltotop.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/avalynx-scrolltotop@1.0.0/dist/js/avalynx-scrolltotop.js"></script>
 ```
 

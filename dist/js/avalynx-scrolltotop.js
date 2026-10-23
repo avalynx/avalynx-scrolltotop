@@ -54,7 +54,7 @@ class AvalynxScrollToTop {
         this.button.innerHTML = this.options.icon;
         this.button.setAttribute('aria-label', this.options.ariaLabel);
         this.button.style.display = 'none';
-        this.button.style.position = (this.container === document.body) ? 'fixed' : 'absolute';
+        this.button.style.position = (this.container === document.body) ? 'fixed' : 'sticky';
         this.button.style.zIndex = this.options.zIndex;
 
         const positionStyles = {
@@ -70,9 +70,6 @@ class AvalynxScrollToTop {
         if (this.container === document.body) {
             document.body.appendChild(this.button);
         } else {
-            if (getComputedStyle(this.container).position === 'static') {
-                this.container.style.position = 'relative';
-            }
             this.container.appendChild(this.button);
         }
 

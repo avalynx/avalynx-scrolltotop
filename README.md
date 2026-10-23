@@ -20,8 +20,12 @@ AvalynxScrollToTop is a simple, lightweight, and customizable scroll-to-top butt
 
 Here is an overview of various use cases for AvalynxScrollToTop:
 
-* [Basic Usage](https://avalynx-scrolltotop.jbs-newmedia.de/examples/index.html)
-* [Inside a Container](https://avalynx-scrolltotop.jbs-newmedia.de/examples/show-scrolltotop.html)
+* [Overview](https://avalynx-scrolltotop.jbs-newmedia.de/examples/index.html)
+* [Simple scrolltotop](https://avalynx-scrolltotop.jbs-newmedia.de/examples/simple-scrolltotop.html)
+* [Scrolltotop with options](https://avalynx-scrolltotop.jbs-newmedia.de/examples/scrolltotop-with-options.html)
+* [Scrolltotop in container](https://avalynx-scrolltotop.jbs-newmedia.de/examples/scrolltotop-in-container.html)
+* [Scrolltotop in every position](https://avalynx-scrolltotop.jbs-newmedia.de/examples/scrolltotop-every-position.html)
+* [Scrolltotop theme](https://avalynx-scrolltotop.jbs-newmedia.de/examples/scrolltotop-theme.html)
 
 ## Installation
 
@@ -38,6 +42,8 @@ First, include Bootstrap:
 Then, include AvalynxScrollToTop:
 
 ```html
+<!-- AvalynxScrollToTop -->
+<link href="path/to/avalynx-scrolltotop.css" rel="stylesheet">
 <script src="path/to/avalynx-scrolltotop.js"></script>
 ```
 
@@ -46,6 +52,7 @@ Replace `path/to/` with the actual path to the file in your project.
 ## Installation via jsDelivr
 
 ```html
+<link href="https://cdn.jsdelivr.net/npm/avalynx-scrolltotop@1.0.0/dist/css/avalynx-scrolltotop.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/avalynx-scrolltotop@1.0.0/dist/js/avalynx-scrolltotop.js"></script>
 ```
 

@@ -1,0 +1,47 @@
+/**
+ * AvalynxScrollToTop
+ *
+ * AvalynxScrollToTop is a simple, lightweight, and customizable scroll-to-top button. Based on Bootstrap >=5.3 without any framework dependencies.
+ *
+ * @version 1.0.0
+ * @license MIT
+ * @author https://github.com/avalynx/avalynx-scrolltotop/graphs/contributors
+ * @website https://github.com/avalynx/
+ * @repository https://github.com/avalynx/avalynx-scrolltotop.git
+ * @bugs https://github.com/avalynx/avalynx-scrolltotop/issues
+ */
+
+button.avalynx-scrolltotop {
+    --avalynx-scrolltotop-color: var(--bs-btn-color, var(--bs-white));
+    --avalynx-scrolltotop-bg: var(--bs-btn-bg, var(--bs-primary));
+    --avalynx-scrolltotop-bg-hover: var(--bs-btn-hover-bg, var(--bs-primary));
+    --avalynx-scrolltotop-bg-active: var(--bs-btn-active-bg, var(--bs-primary));
+    --avalynx-scrolltotop-focus-ring: rgba(var(--bs-primary-rgb, 13, 110, 253), 0.35);
+    color: var(--avalynx-scrolltotop-color);
+    background-color: var(--avalynx-scrolltotop-bg);
+    border: 0;
+    border-radius: 0;
+    padding: 0.75rem;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+button.avalynx-scrolltotop:hover,
+button.avalynx-scrolltotop:focus-visible {
+    color: var(--avalynx-scrolltotop-color);
+    background-color: var(--avalynx-scrolltotop-bg-hover);
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem var(--avalynx-scrolltotop-focus-ring);
+    text-decoration: none;
+}
+
+button.avalynx-scrolltotop:active {
+    color: var(--avalynx-scrolltotop-color);
+    background-color: var(--avalynx-scrolltotop-bg-active);
+    box-shadow: none;
+}
+
+button.avalynx-scrolltotop svg {
+    display: block;
+}

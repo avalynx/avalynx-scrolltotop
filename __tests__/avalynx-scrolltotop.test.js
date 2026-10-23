@@ -87,7 +87,7 @@ describe('AvalynxScrollToTop', () => {
     });
 
     describe('Container mode', () => {
-        test('positions the button absolute inside the container', () => {
+        test('pins the button inside the container with sticky positioning', () => {
             const box = document.createElement('div');
             box.id = 'scroll-box';
             box.style.width = '200px';
@@ -95,29 +95,8 @@ describe('AvalynxScrollToTop', () => {
             document.body.appendChild(box);
 
             const instance = new AvalynxScrollToTop('#scroll-box');
-            expect(instance.button.style.position).toBe('absolute');
-            expect(box.contains(instance.button)).toBe(true);
+            expect(instance.button.style.position).toBe('sticky');
             expect(instance.button.parentElement).toBe(box);
-        });
-
-        test('sets container position to relative when it is static', () => {
-            const box = document.createElement('div');
-            box.id = 'static-box';
-            box.style.position = 'static';
-            document.body.appendChild(box);
-
-            new AvalynxScrollToTop('#static-box');
-            expect(box.style.position).toBe('relative');
-        });
-
-        test('keeps container position when it is not static', () => {
-            const box = document.createElement('div');
-            box.id = 'absolute-box';
-            box.style.position = 'absolute';
-            document.body.appendChild(box);
-
-            new AvalynxScrollToTop('#absolute-box');
-            expect(box.style.position).toBe('absolute');
         });
     });
 

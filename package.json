@@ -41,8 +41,8 @@
     "bootstrap": ">=5.3"
   },
   "devDependencies": {
-    "@babel/core": "^7",
-    "@babel/preset-env": "^7",
+    "@babel/core": "^8",
+    "@babel/preset-env": "^8",
     "shelljs": "^0",
     "shx": "^0"
   }

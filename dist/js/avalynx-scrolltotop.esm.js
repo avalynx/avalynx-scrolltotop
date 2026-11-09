@@ -3,7 +3,7 @@
  *
  * AvalynxScrollToTop is a simple, lightweight, and customizable scroll-to-top button.
  *
- * @version 1.0.0
+ * @version 1.0.1
  * @license MIT
  * @author https://github.com/avalynx
  * @website https://github.com/avalynx/
@@ -22,7 +22,7 @@ export class AvalynxScrollToTop {
      * @param {boolean} options.smoothScroll - Whether the scrolling back to top should be smooth (default: true).
      * @param {string} options.position - The position of the button ('bottom-right', 'bottom-left', 'top-right', 'top-left') (default: 'bottom-right').
      * @param {string} options.className - Additional CSS classes for the button (default: 'btn btn-primary').
-     * @param {string} options.icon - The icon to display in the button (HTML string) (default: svg arrow-up).
+     * @param {string} options.icon - The icon to display in the button (HTML string; scripts, event-handler attributes and embedded/browsing elements are stripped) (default: svg arrow-up).
      * @param {string} options.ariaLabel - The aria-label for the button (default: 'Scroll to top').
      * @param {string} options.zIndex - The z-index of the scroll-to-top button (default: '1000').
      */
@@ -51,7 +51,7 @@ export class AvalynxScrollToTop {
     init() {
         this.button = document.createElement('button');
         this.button.className = `avalynx-scrolltotop ${this.options.className}`;
-        this.button.innerHTML = this.options.icon;
+        this.button.replaceChildren(this.sanitizeIcon(this.options.icon));
         this.button.setAttribute('aria-label', this.options.ariaLabel);
         this.button.style.display = 'none';
         this.button.style.position = (this.container === document.body) ? 'fixed' : 'sticky';
@@ -98,6 +98,28 @@ export class AvalynxScrollToTop {
                 behavior: this.options.smoothScroll ? 'smooth' : 'auto'
             });
         });
+    }
+
+    /**
+     * Parses the configured icon as markup into an inert DocumentFragment
+     * and strips everything an icon must never carry: script/browsing
+     * elements and event-handler attributes. Plain markup like the default
+     * SVG or a font-awesome <i> passes through unchanged.
+     */
+    sanitizeIcon(html) {
+        const template = document.createElement('template');
+        template.innerHTML = html;
+        template.content.querySelectorAll('script, style, iframe, frame, object, embed, link, meta, base, form').forEach((element) => element.remove());
+        template.content.querySelectorAll('*').forEach((element) => {
+            for (const attribute of [...element.attributes]) {
+                const name = attribute.name.toLowerCase();
+                const value = attribute.value.trim().toLowerCase();
+                if (name.startsWith('on') || ('href' === name && value.startsWith('javascript:')) || ('src' === name && value.startsWith('javascript:'))) {
+                    element.removeAttribute(attribute.name);
+                }
+            }
+        });
+        return template.content;
     }
 }
 

@@ -66,6 +66,40 @@ describe('AvalynxScrollToTop', () => {
             expect(button.style.right).toBe('');
         });
 
+        test('strips scripts, event handlers and javascript: URLs from the icon', () => {
+            const instance = new AvalynxScrollToTop('body', {
+                icon: '<svg onload="alert(1)"><path d="M0 0" fill="red"></path><script>alert(2)</script><iframe src="https://evil.example"></iframe></svg><img src="javascript:alert(3)">'
+            });
+            const button = instance.button;
+
+            expect(button.querySelector('script')).toBeNull();
+            expect(button.querySelector('iframe')).toBeNull();
+            expect(button.querySelector('svg').getAttribute('onload')).toBeNull();
+            expect(button.querySelector('img')).not.toBeNull();
+            expect(button.querySelector('img').getAttribute('src')).toBeNull();
+            expect(button.innerHTML).not.toContain('onload');
+            expect(button.innerHTML).not.toContain('<script');
+        });
+
+        test('sanitizeIcon returns inert markup for font-awesome icons', () => {
+            const instance = new AvalynxScrollToTop('body', {
+                icon: '<i class="fa-solid fa-arrow-up"></i>'
+            });
+
+            expect(instance.button.innerHTML).toBe('<i class="fa-solid fa-arrow-up"></i>');
+        });
+
+        test('strips javascript: hrefs from anchor icons', () => {
+            const instance = new AvalynxScrollToTop('body', {
+                icon: '<a href="javascript:alert(1)"><svg><circle></circle></svg></a>'
+            });
+            const anchor = instance.button.querySelector('a');
+
+            expect(anchor).not.toBeNull();
+            expect(anchor.getAttribute('href')).toBeNull();
+            expect(instance.button.querySelector('svg')).not.toBeNull();
+        });
+
         test('applies top-right position', () => {
             const instance = new AvalynxScrollToTop('body', { position: 'top-right' });
             expect(instance.button.style.top).toBe('20px');

@@ -1,5 +1,0 @@
-services:
-    web:
-        ports: !override
-            - "8094:80"
-            - "4494:443"

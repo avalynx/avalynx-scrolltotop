@@ -3,7 +3,7 @@
  *
  * AvalynxScrollToTop is a simple, lightweight, and customizable scroll-to-top button.
  *
- * @version 1.0.1
+ * @version 1.0.2
  * @license MIT
  * @author https://github.com/avalynx
  * @website https://github.com/avalynx/

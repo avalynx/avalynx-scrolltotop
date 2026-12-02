@@ -75,3 +75,11 @@ All commands run inside the Docker container via `core.sh`:
     *   One blank `*` line between the `options` and `language` parameter blocks (where applicable).
     *   All defaults documented inline as `(default: value)` — never use backticks around the default value.
     *   Class-level JSDoc description must start with `AvalynxXxx is ...`.
+
+## Library Conventions
+
+*   `src/js/avalynx-scrolltotop.js` is the single source for both the classic script and the ESM module — `build.js` only prepends the `export` statement for the ESM variant. Never edit `dist/` directly.
+*   `src/css/avalynx-scrolltotop.css` is the optional theme stylesheet. Colors come from Bootstrap variables (`--bs-primary`, `--bs-btn-*`) and stay overridable via the `--avalynx-scrolltotop-*` custom properties.
+*   `options.icon` is always passed through `sanitizeIcon()`. Never insert icon markup via `innerHTML` on the live DOM.
+*   The button is `position: fixed` when attached to `body` and `position: sticky` inside a scrollable container; keep both paths covered by tests.
+*   The `dist/` directory is committed to the repository (npm and Packagist consume it via `files`/`assetscomposer.json`). Always rebuild it with `./core.sh npm run build` after changes to `src/` and before publishing.

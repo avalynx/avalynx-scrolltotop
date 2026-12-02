@@ -1,0 +1,55 @@
+{
+  "name": "avalynx-scrolltotop",
+  "title": "AvalynxScrollToTop",
+  "description": "AvalynxScrollToTop is a simple, lightweight, and customizable scroll-to-top button component. Based on Bootstrap >=5.3 without any framework dependencies.",
+  "version": "1.0.1",
+  "license": "MIT",
+  "main": "dist/js/avalynx-scrolltotop.js",
+  "module": "dist/js/avalynx-scrolltotop.esm.js",
+  "style": "dist/css/avalynx-scrolltotop.css",
+  "files": [
+    "dist/css/avalynx-scrolltotop.css",
+    "dist/js/avalynx-scrolltotop.js",
+    "dist/js/avalynx-scrolltotop.esm.js"
+  ],
+  "keywords": [
+    "avalynx",
+    "scrolltotop",
+    "scroll-to-top",
+    "backtotop",
+    "bootstrap",
+    "bootstrap5",
+    "component"
+  ],
+  "ignore": [
+    "package.json"
+  ],
+  "author": {
+    "name": "Juergen Schwind an the AvalynxScrollToTop Authors",
+    "url": "https://github.com/avalynx/avalynx-scrolltotop/graphs/contributors"
+  },
+  "homepage": "https://github.com/avalynx/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avalynx/avalynx-scrolltotop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/avalynx/avalynx-scrolltotop/issues"
+  },
+  "scripts": {
+    "test": "jest",
+    "build": "shx rm -rf dist; shx mkdir -p dist/js/; shx cp src/js/avalynx-scrolltotop.js dist/js/avalynx-scrolltotop.js; shx cp src/js/avalynx-scrolltotop.js dist/js/avalynx-scrolltotop.esm.js; node build.js dist/js/avalynx-scrolltotop.esm.js; shx mkdir -p dist/css/; shx cp src/css/avalynx-scrolltotop.css dist/css/avalynx-scrolltotop.css"
+  },
+  "dependencies": {
+    "bootstrap": ">=5.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^8.0.7",
+    "@babel/preset-env": "^8.0.7",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "shelljs": "^0.10.0",
+    "shx": "^0.4.0"
+  }
+}
